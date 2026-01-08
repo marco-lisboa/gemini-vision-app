@@ -110,10 +110,19 @@ if imagem_capturada:
             # Monta a resposta na tela aos poucos
             texto_completo = ""
             for chunk in response:
-                if chunk.text:
-                    texto_completo += chunk.text
-                    # Atualiza a tela em tempo real
-                    caixa_resposta.success(texto_completo)
+                try:
+                    # Só adiciona se tiver texto válido
+                    if chunk.text:
+                        texto_completo += chunk.text
+                        caixa_resposta.success(texto_completo)
+                except Exception:
+                    # Se o pacote for vazio (sinal de fim), apenas ignora
+                    pass
+                # if chunk.text:
+                #     texto_completo += chunk.text
+                #     # Atualiza a tela em tempo real
+                #     caixa_resposta.success(texto_completo)
 
         except Exception as e:
+
             st.error(f"Erro: {e}")
