@@ -12,7 +12,7 @@ genai.configure(api_key=API_KEY)
 
 # Configuração EXAGERADA para não cortar nunca
 generation_config = genai.GenerationConfig(
-    max_output_tokens=2000,  # Limite altíssimo
+    max_output_tokens=10000,  # Limite altíssimo
     temperature=0.7
 )
 
@@ -126,3 +126,4 @@ if imagem_capturada:
         except Exception as e:
 
             st.error(f"Erro: {e}")
+
