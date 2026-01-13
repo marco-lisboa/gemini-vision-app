@@ -5,7 +5,7 @@ from PIL import Image
 # ======================================================
 # 1. CONFIGURAÇÃO (Chave e Modelo)
 # ======================================================
-# 🔴 COLE SUA CHAVE AQUI
+# COLE A CHAVE AQUI
 API_KEY = st.secrets["GOOGLE_API_KEY"] 
 
 genai.configure(api_key=API_KEY)
@@ -16,9 +16,7 @@ generation_config = genai.GenerationConfig(
     temperature=0.7
 )
 
-# ======================================================
-# 2. ESTILO VISUAL (CSS) - CÂMERA GRANDE
-# ======================================================
+
 st.set_page_config(page_title="Gemini Cam", page_icon="📸", layout="centered")
 
 st.markdown("""
@@ -76,15 +74,12 @@ st.markdown("""
 st.title("Identificador App Gemini")
 st.markdown('<p class="subtitle">Inteligência Artificial de Visão</p>', unsafe_allow_html=True)
 
-# 1. Pergunta
 pergunta = st.text_input("Pergunta:", value="O que é isso? Me dê detalhes.", placeholder="Escreva aqui...")
 
-# 2. Câmera
 imagem_capturada = st.camera_input("Câmera", label_visibility="collapsed")
 
-# ======================================================
-# 4. LÓGICA (Com Streaming para não cortar)
-# ======================================================
+
+# 4. LÓGICA
 if imagem_capturada:
     # Cria um container vazio para ir jogando o texto
     caixa_resposta = st.empty()
@@ -93,21 +88,18 @@ if imagem_capturada:
         try:
             image = Image.open(imagem_capturada)
 
-            # Tenta modelo Lite, se falhar vai pro Flash normal
             try:
                 model = genai.GenerativeModel('gemini-2.5-flash')
             except:
                 model = genai.GenerativeModel('gemini-2.5-flash-lite')
             
-            # --- MUDANÇA PRINCIPAL: stream=True ---
-            # Isso faz a resposta vir em pedacinhos, garantindo que venha tudo
             response = model.generate_content(
                 [pergunta, image],
                 generation_config=generation_config,
                 stream=True 
             )
 
-            # Monta a resposta na tela aos poucos
+          
             texto_completo = ""
             for chunk in response:
                 try:
@@ -116,14 +108,11 @@ if imagem_capturada:
                         texto_completo += chunk.text
                         caixa_resposta.success(texto_completo)
                 except Exception:
-                    # Se o pacote for vazio (sinal de fim), apenas ignora
+                   
                     pass
-                # if chunk.text:
-                #     texto_completo += chunk.text
-                #     # Atualiza a tela em tempo real
-                #     caixa_resposta.success(texto_completo)
 
         except Exception as e:
 
             st.error(f"Erro: {e}")
+
 
